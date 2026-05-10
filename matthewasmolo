@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matthew Asmolo | Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red:   #9b1c2e;
+      --gold:  #c8943a;
+      --gold2: #e8b86d;
+      --dark:  #0a0a0a;
+      --white: #ffffff;
+      --off:   #c8c0b4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+
+    /* PRELOADER / SPLASH SCREEN STYLES */
+    #preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 30000;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    .preloader-content { text-align: center; width: 80%; max-width: 600px; }
+    
+    .welcome-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 3.5rem);
+      letter-spacing: 6px;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid var(--gold);
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      from, to { border-color: transparent }
+      50% { border-color: var(--gold); }
+    }
+
+    .loader-line {
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto;
+      animation: growLine 2s ease-in-out forwards;
+    }
+    .preloader-hidden { opacity: 0 !important; visibility: hidden !important; }
+
+    @keyframes growLine { 0% { width: 0; } 100% { width: 100%; } }
+
+    /* GOLD LEFT BORDER */
+    body::before {
+      content: '';
+      position: fixed;
+      left: 0; top: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--gold2), var(--red), var(--gold));
+      z-index: 10000;
+    }
+
+    /* GLOBAL FIXED BACKGROUND */
+    .global-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: -2;
+      opacity: 0.4;
+    }
+
+    /* DARK OVERLAY */
+    .global-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.0) 30%);
+      z-index: -1;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      padding: 18px 3rem 18px 3.5rem;
+      background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+      transition: 0.4s;
+    }
+    .navbar.scrolled { background: rgba(0,0,0,0.95) !important; border-bottom: 1px solid rgba(200,148,58,0.2); }
+    
+    .navbar-brand { 
+      font-family: 'Bebas Neue', sans-serif; 
+      font-size: 1.3rem; 
+      letter-spacing: 4px; 
+      color: var(--white) !important;
+      display: flex;
+      align-items: center;
+      gap: 12px; 
+      text-decoration: none;
+    }
+    .navbar-brand span { color: var(--gold); }
+    .navbar-brand img { height: 75px; width: 75px; }
+
+    .navbar-nav .nav-link { font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.75) !important; padding: 6px 18px !important; transition: 0.2s; }
+    .navbar-nav .nav-link:hover { color: var(--gold) !important; }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .nav-animate { opacity: 0; animation: fadeInDown 0.8s ease forwards; }
+    .navbar-brand.nav-animate { animation-delay: 0.1s; }
+    .nav-item:nth-child(1) { animation-delay: 0.2s; }
+    .nav-item:nth-child(2) { animation-delay: 0.3s; }
+    .nav-item:nth-child(3) { animation-delay: 0.4s; }
+    .nav-item:nth-child(4) { animation-delay: 0.5s; }
+    .nav-item:nth-child(5) { animation-delay: 0.6s; }
+
+    .hero-animate { opacity: 0; animation: fadeInUp 1s ease forwards; }
+    .hero-eyebrow.hero-animate { animation-delay: 3.2s; } 
+    .hero-headline.hero-animate { animation-delay: 3.4s; }
+    .hero-sub.hero-animate { animation-delay: 3.6s; }
+    .hero-sub2.hero-animate { animation-delay: 3.8s; }
+    .hero-btns.hero-animate { animation-delay: 4.0s; }
+
+    section { position: relative; width: 100%; background: transparent; }
+    .hero { height: 100vh; min-height: 600px; display: flex; align-items: center; }
+    .hero-content { padding-left: 3.5rem; max-width: 650px; }
+    .hero-eyebrow { font-size: 0.65rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 12px; }
+    .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--gold); }
+    .hero-headline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 8vw, 7.5rem); line-height: 0.92; letter-spacing: 2px; margin-bottom: 1.4rem; }
+    .hero-headline .line1 { color: var(--red); display: block; }
+    .hero-headline .line2 { color: var(--gold); display: block; }
+    .hero-sub { font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase; color: var(--off); margin-bottom: 0.3rem; }
+    .hero-sub2 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--gold2); letter-spacing: 1px; margin-bottom: 2.2rem; }
+
+    .btn-gold { background: linear-gradient(90deg, var(--gold), var(--gold2)); color: #000; font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 13px 30px; text-decoration: none; display: inline-block; transition: 0.3s; border: none; cursor: pointer; }
+    .btn-outline-gold { border: 1px solid var(--gold); color: var(--gold); font-size: 0.68rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 12px 28px; text-decoration: none; display: inline-block; transition: 0.3s; }
+    .btn-gold:hover, .btn-outline-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); color: #000; }
+
+    .section-wrap { max-width: 1100px; margin: 0 auto; padding: 120px 3rem; }
+    .section-label { font-size: 0.6rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; display: flex; align-items: center; gap: 12px; }
+    .section-label::before { content:''; width:28px; height:1px; background:var(--gold); }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: 3px; margin-bottom: 3rem; line-height: 1; }
+    .section-title span { color: var(--gold); }
+
+    .skill-card, .project-card, .stat-box, .contact-info, .contact-form {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 148, 58, 0.15);
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: flex-start; }
+    
+    /* REVISED: New Image Container Styles */
+    .about-image-container { 
+      padding: 0; 
+      overflow: hidden; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      position: relative; 
+      max-width: 450px; 
+      margin: 0 auto; 
+    }
+    
+    /* REVISED: Round Image & border */
+    .about-image { 
+      width: 75%; 
+      height: auto; 
+      display: block; 
+      object-fit: cover; 
+      border-radius: 50%; /* REVISED: MAKES IMAGE ROUND */
+      border: 4px solid var(--gold); /* REVISED: Adds a border like your footer/nav links */
+      transition: 0.4s ease;
+    }
+
+    /* REVISED: Subtle hover glow for image */
+    .about-image-container:hover .about-image {
+      box-shadow: 0 0 40px rgba(200, 148, 58, 0.4);
+      transform: scale(1.03);
+    }
+
+    .about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--off); margin-bottom: 1.5rem; }
+    
+    /* REVISED: About Stats adjusted to fit the new layout */
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .stat-box .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .stat-box .lbl { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--off); }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { font-size: 0.68rem; padding: 6px 14px; border: 1px solid rgba(200,148,58,0.3); color: var(--off); text-transform: uppercase; letter-spacing: 1px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .project-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: rgba(200,148,58,0.1); position: absolute; top: 10px; right: 20px; }
+    .ptag { font-size: 0.6rem; padding: 4px 10px; background: rgba(155,28,46,0.2); color: #e88899; border: 1px solid rgba(155,28,46,0.4); text-transform: uppercase; margin-right: 5px; }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+    .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold2); font-size: 1.6rem; margin-bottom: 2rem; }
+    .contact-item { margin-bottom: 1.5rem; border-bottom: 1px solid rgba(200,148,58,0.1); padding-bottom: 1rem; }
+    .contact-item .lbl { font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+    .contact-item .val { font-size: 0.9rem; color: var(--off); }
+    
+    .form-control { background: rgba(255,255,255,0.05); border: 1px solid rgba(200,148,58,0.2); color: white; border-radius: 0; padding: 14px; font-size: 0.85rem; }
+    .form-control:focus { background: rgba(255,255,255,0.08); border-color: var(--gold); box-shadow: none; color: white; }
+
+    footer { background: rgba(0,0,0,0.9); border-top: 1px solid rgba(200,148,58,0.2); text-align: center; padding: 30px; font-size: 0.7rem; letter-spacing: 2px; color: var(--off); text-transform: uppercase; position: relative; z-index: 2; }
+    footer span { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+      
+      /* REVISED: Re-centers elements in mobile view with round image */
+      .about-details { display: flex; flex-direction: column; align-items: center; }
+      
+      .contact-grid, .skills-grid, .projects-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-content { padding-left: 2rem; }
+      .section-wrap { padding: 80px 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="preloader">
+  <div class="preloader-content">
+    <h1 class="welcome-text" id="typewriter"></h1>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
+<img src="picture1.png" alt="Background" class="global-bg">
+<div class="global-overlay"></div>
+
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container-fluid">
+    <a class="navbar-brand nav-animate" href="#">
+      <img src="logo.svg" alt="Logo"> 
+      M<span>.</span>ASMOLO
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item nav-animate"><a class="nav-link" href="#hero">Home</a></li>
+        <li class="nav-item nav-animate"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item nav-animate"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item nav-animate"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item nav-animate"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow hero-animate">Aspiring Developer &amp; Project Manager</div>
+    <div class="hero-headline hero-animate">
+      <span class="line1">Matthew.</span>
+      <span class="line2">Asmolo</span>
+    </div>
+    <div class="hero-sub hero-animate">Discover the</div>
+    <div class="hero-sub2 hero-animate">Portfolio Collection</div>
+    <div class="hero-btns hero-animate">
+      <a href="#projects" class="btn-gold">View Projects</a>
+      <a href="#contact"  class="btn-outline-gold">Hire Me</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">Who I Am</div>
+    <div class="section-title">About <span>Me</span></div>
+    <div class="about-grid">
+      
+      <div class="about-image-container">
+        <img src="picture2.jpg" alt="Matthew Asmolo" class="about-image">
+      </div>
+
+      <div class="about-details">
+        <div class="about-text">
+          <p>I am a dedicated <strong>Information Systems student</strong> at La Verdad Christian College. My work bridges technical execution with strategic leadership.</p>
+          <p>From IS evaluation to building Java core systems and SQL databases, I deliver digital solutions that are both functional and user-centric.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-box"><div class="num">3+</div><div class="lbl">Projects Delivered</div></div>
+          <div class="stat-box"><div class="num">4+</div><div class="lbl">Tech Skills</div></div>
+          <div class="stat-box"><div class="num">IS</div><div class="lbl">LVCC Student</div></div>
+          <div class="stat-box"><div class="num">PH</div><div class="lbl">Pampanga Based</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-wrap">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Technical <span>Skills</span></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h5 style="font-family:'Bebas Neue'; color:var(--gold);">Systems &amp; Management</h5>
+        <div class="skill-tags">
+          <span class="skill-tag">Project Management</span>
+          <span class="skill-tag">Systems Evaluation</span>
+          <span class="skill-tag">SWOT Analysis</span>
+          <span class="skill-tag">Bootstrap 5</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h5 style="font-family:'Bebas Neue'; color:var(--gold);">Programming &amp; Databases</h5>
+        <div class="skill-tags">
+          <span class="skill-tag">Java Core Logic</span>
+          <span class="skill-tag">SQL Queries</span>
+          <span class="skill-tag">JDBC</span>
+          <span class="skill-tag">Database Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label">My Work</div>
+    <div class="section-title">Selected <span>Projects</span></div>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <h4 style="font-family:'Cormorant Garamond';">FarmLAN TECH</h4>
+        <p style="font-size:0.8rem; color:var(--off); margin-bottom:15px;">Agricultural marketplace matching farmers and buyers with ROI modeling.</p>
+        <div><span class="ptag">Java</span><span class="ptag">SQL</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <h4 style="font-family:'Cormorant Garamond';">IS Evaluation</h4>
+        <p style="font-size:0.8rem; color:var(--off); margin-bottom:15px;">Operational audit using Leavitt's Diamond for inventory systems.</p>
+        <div><span class="ptag">Audit</span><span class="ptag">SWOT</span></div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <h4 style="font-family:'Cormorant Garamond';">Java Core System</h4>
+        <p style="font-size:0.8rem; color:var(--off); margin-bottom:15px;">Java core logic with JDBC persistence and authentication.</p>
+        <div><span class="ptag">JDBC</span><span class="ptag">Auth</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-label">Reach Out</div>
+    <div class="section-title">Get In <span>Touch</span></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Let's work together.</h3>
+        <div class="contact-item"><div class="lbl">Full Name</div><div class="val">Matthew Asmolo</div></div>
+        <div class="contact-item"><div class="lbl">Email</div><div class="val">matthew.asmolo04@email.com</div></div>
+        <div class="contact-item"><div class="lbl">Phone</div><div class="val">0968-215-6982</div></div>
+        <div class="contact-item"><div class="lbl">Location</div><div class="val">Apalit, Pampanga, PH</div></div>
+      </div>
+      <div class="contact-form">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>Your Name</label>
+            <input type="text" class="form-control" placeholder="Enter your name">
+          </div>
+          <div class="col-md-6">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="email@example.com">
+          </div>
+          <div class="col-12">
+            <label>Your Message</label>
+            <textarea class="form-control" rows="5" placeholder="How can I help you?"></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn-gold" style="width:100%; letter-spacing:4px;">Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Matthew Asmolo</span> · LVCC Information Systems · Pampanga, PH
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    const textElement = document.getElementById('typewriter');
+    const fullText = "Hi I'am Matthew, Welcome!";
+    let index = 0;
+
+    function typeEffect() {
+      if (index < fullText.length) {
+        textElement.innerHTML += fullText.charAt(index);
+        index++;
+        setTimeout(typeEffect, 80); 
+      }
+    }
+
+    setTimeout(typeEffect, 400);
+
+    const preloader = document.getElementById('preloader');
+    setTimeout(() => {
+      preloader.classList.add('preloader-hidden');
+    }, 3200); 
+  });
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+</body>
+</html>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 11812 11812" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1.068246,0,0,1.063827,-384.719207,-189.67319)">
+        <path d="M8746.507,3816.907L8746.811,3872.782C8746.811,3872.782 8751.596,4751.087 8753.778,5146.616C8756.923,5716.497 8764.818,7153.198 8764.818,7153.198L8765.121,7208.374L7564.246,7890.377L6849.675,8330.227L5905.665,8873.737L4767.149,8210.271L4138.61,7862.689L3013.955,7273.259L3029.168,3885.723L4486.251,3056.546L4861.391,2847.035L5905.56,2285.335L8746.507,3816.907ZM5905.512,2392L4906.247,2929.545L4532.079,3138.512L3122.534,3940.637L3107.822,7216.421L4182.851,7779.842L4813.227,8128.44L5905.948,8765.219L6801.921,8249.366L7516.727,7809.371L8671.208,7153.717C8671.208,7153.717 8663.313,5717.018 8660.168,5147.137C8657.986,4751.606 8653.201,3873.296 8653.201,3873.296L5905.512,2392Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(1.019563,0,0,1.020623,-98.000974,-86.330724)">
+        <path d="M5905.512,2392L8785.164,3936C8785.164,3936 8789.529,4731.961 8791.711,5127.492C8794.855,5697.372 8804.03,7355.282 8804.03,7355.282L7649.269,8004.875L6917.56,8456.029L5906.733,9035L4669.746,8317.878L4101.36,8007.912L2975,7420.641L2990.414,4006.192L4532.079,3138.512L4906.247,2929.545L5905.512,2392ZM5905.588,2503.241L4953.432,3015.444L4580.082,3223.955L3088.238,4063.595L3073.35,7361.397C3073.35,7361.397 4146.742,7921.052 4148.357,7921.913L4716.743,8231.879L4718.976,8233.136L5907.029,8921.888L6867.396,8371.819L7597.754,7921.498L7601.143,7919.501L8705.632,7298.188C8703.986,7000.838 8696.426,5634.594 8693.631,5128.032C8691.805,4796.963 8688.449,4185.348 8687.404,3994.784L5905.588,2503.241Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(1.368824,0,0,1.224106,-1383.178632,-746.201317)">
+        <path d="M5641.772,4313.925L4992.7,4313.925L4903.389,4618.335L4320.985,4618.335L4895.914,2926.196L5324.783,2642.28L5787.414,2926.196L6328.581,4618.335L5732.34,4618.335L5641.772,4313.925ZM5522.272,3915.173L5318.494,3252.264L5115.973,3915.173L5522.272,3915.173Z" style="fill-rule:nonzero;"/>
+        <path d="M5641.772,4313.925L4992.7,4313.925L4903.389,4618.335L4320.985,4618.335L4895.914,2926.196L5324.783,2642.28L5787.414,2926.196L6328.581,4618.335L5732.34,4618.335L5641.772,4313.925ZM5750.781,4589.743L6292.282,4589.743L5766.605,2946.041L5325.263,2675.19L4916.639,2945.703L4358.052,4589.743L4884.867,4589.743L4974.178,4285.333L5660.213,4285.333L5750.781,4589.743ZM5080.218,3943.765L5294.298,3243.021L5342.675,3242.969L5558.099,3943.765L5080.218,3943.765ZM5522.272,3915.173L5318.494,3252.264L5115.973,3915.173L5522.272,3915.173Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(1.743369,0,0,1.186162,-3801.685256,-2597.808013)">
+        <path d="M4688.598,6426.545L5195.062,6426.545L6019.741,7242.338L6019.741,6429.766L6447.536,6429.766L6447.536,7367.002L5887.91,7743.786L5042.926,6962.217L5170.287,7702.485L4688.598,7379.562L4688.598,6426.545Z" style="fill:rgb(255,5,0);fill-rule:nonzero;"/>
+        <path d="M4688.598,6426.545L5195.062,6426.545L6019.741,7242.338L6019.741,6429.766L6447.536,6429.766L6447.536,7367.002L5887.91,7743.786L5042.926,6962.217L5170.287,7702.485L4688.598,7379.562L4688.598,6426.545ZM4708.674,6456.052L4708.674,7360.589L5140.572,7650.133L5023.463,6969.451L5053.619,6937.244L5889.417,7710.316L6427.46,7348.063L6427.46,6459.273L6039.817,6459.273L6039.817,7242.338L6008.531,7266.817L5188.935,6456.052L4708.674,6456.052Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(0.87024,0,0,0.640191,2462.562481,983.298442)">
+        <path d="M2194.464,8326.348L4005.281,9481.458L5718.18,8306.476L5718.179,11146.018L5012.547,11784.523L5002.763,9917.311L3982.557,10640.122L2976.031,9949.95L2995.166,11761.024L2230.347,11146.017L2194.464,8326.348Z" style="fill-rule:nonzero;"/>
+        <path d="M2194.464,8326.348L4005.281,9481.458L5718.18,8306.476L5718.179,11146.018L5012.547,11784.523L5002.763,9917.311L3982.557,10640.122L2976.031,9949.95L2995.166,11761.024L2230.347,11146.017L2194.464,8326.348ZM2235.793,8413.103L2270.171,11114.52L2953.922,11664.338L2934.863,9860.488L3982.257,10578.683L5042.512,9827.498L5052.234,11682.935L5677.96,11116.734L5677.961,8395.302L4005.92,9542.257L2235.793,8413.103Z" style="fill:white;"/>
+    </g>
+    <g transform="matrix(1,0,0,1,201,0)">
+        <g>
+            <g transform="matrix(0.288821,0.623897,-0.665283,0.307979,6691.530145,1466.856061)">
+                <path d="M2793.38,4876.159L2986.852,5183.679C3044.494,5382.987 2483.108,5507.722 2105.916,5636.401L1837.95,3916.609L2793.38,4876.159Z" style="fill:rgb(255,5,0);"/>
+            </g>
+            <g transform="matrix(0.858753,0,0,0.91512,2513.224699,2537.843386)">
+                <path d="M1854.269,2594.753L1828.366,4629.3L1207.26,4941.544L1217.842,2137.515L1854.269,2594.753Z"/>
+            </g>
+            <g transform="matrix(-0.774479,0.430526,-0.318626,-0.573181,7059.947918,9409.204402)">
+                <path d="M1828.173,4866.651L2179.268,5732.138L1477.079,5732.138L1828.173,4866.651Z" style="fill:rgb(255,5,0);"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(1,0,0,1,-177.320089,10.475115)">
+        <g>
+            <g transform="matrix(-0.29172,0.624368,0.665785,0.311071,5126.979714,1443.405453)">
+                <path d="M2793.38,4876.159L2986.852,5183.679C3044.494,5382.987 2483.108,5507.722 2105.916,5636.401L1837.95,3916.609L2793.38,4876.159Z"/>
+            </g>
+            <g transform="matrix(-0.860809,-0.003039,-0.003239,0.91731,9311.495494,2531.745016)">
+                <path d="M1854.269,2594.753L1828.366,4629.3L1207.26,4941.544L1217.842,2137.515L1854.269,2594.753Z" style="fill:rgb(255,5,0);"/>
+            </g>
+            <g transform="matrix(0.774809,0.434298,0.321418,-0.573425,4729.568819,9403.46026)">
+                <path d="M1828.173,4866.651L2179.268,5732.138L1477.079,5732.138L1828.173,4866.651Z"/>
+            </g>
+        </g>
+    </g>
+    <g transform="matrix(0.532496,0,0,0.482345,2459.784093,4590.348584)">
+        <path d="M6502.63,7806.044L7521.837,7140.122L7532.51,8492.377L6502.63,9253.706L5407.432,8476.048L5401.777,7156.452L6502.63,7806.044Z" style="fill:rgb(255,5,0);"/>
+    </g>
+    <g transform="matrix(0.976952,0.119902,-0.098106,0.799357,1776.574291,1426.205468)">
+        <path d="M3341.713,2302.646L2273.749,3360.517L1659.904,2989.741L3598.241,1217.919L3341.713,2302.646Z" style="fill:rgb(255,5,0);"/>
+    </g>
+    <g transform="matrix(-0.976952,0.119902,0.098106,0.799357,10062.992291,1421.603943)">
+        <path d="M3341.713,2302.646L2273.749,3360.517L1659.904,2989.741L3598.241,1217.919L3341.713,2302.646Z" style="fill:rgb(255,5,0);"/>
+    </g>
+    <g transform="matrix(1.03093,0,0,1,2127.490816,346.861744)">
+        <path d="M1485.447,4186.688L1485.447,7073.779L867.48,7059.95L867.48,3772.543L1485.447,4186.688Z"/>
+    </g>
+    <g transform="matrix(0.982842,-0.417427,0.420783,0.812214,-688.783704,2290.210154)">
+        <path d="M1490.782,6753.817L1841.68,7540.999L1660.773,7963.552L883.858,6753.817L1490.782,6753.817Z" style="fill:rgb(255,5,0);"/>
+    </g>
+    <g transform="matrix(-1.03093,0,0,1,9679.473522,346.861744)">
+        <path d="M1485.447,4186.688L1485.447,7073.779L867.48,7059.95L867.48,3772.543L1485.447,4186.688Z"/>
+    </g>
+    <g transform="matrix(-0.982842,-0.417427,-0.420783,0.812214,12495.748043,2290.210154)">
+        <path d="M1490.782,6753.817L1841.68,7540.999L1660.773,7963.552L883.858,6753.817L1490.782,6753.817Z" style="fill:rgb(255,5,0);"/>
+    </g>
+</svg>
